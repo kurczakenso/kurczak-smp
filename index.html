@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Start serwera Minecraft</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#111;font-family:Arial;color:#fff}
+button{font-size:32px;font-weight:700;padding:25px 70px;border:0;border-radius:16px;background:#2ea043;color:white;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+#msg{margin-top:20px;text-align:center;font-size:18px}
+</style>
+</head>
+<body>
+<div>
+<button id="start">START SERWERA</button>
+<div id="msg"></div>
+</div>
+<script>
+/*
+  WSTAW TUTAJ ADRES TWOJEGO PROGRAMU STARTUJĄCEGO SERWER.
+  Przykład: https://twoj-adres-api.pl/start
+*/
+const API_URL = "WSTAW_TUTAJ_ADRES_API/start";
+
+const btn=document.getElementById("start");
+const msg=document.getElementById("msg");
+
+btn.onclick=async()=>{
+  btn.disabled=true;
+  msg.textContent="Uruchamianie serwera...";
+  try{
+    const r=await fetch(API_URL,{method:"POST"});
+    const j=await r.json();
+    if(j.ok) msg.textContent="Serwer został uruchomiony.";
+    else {msg.textContent="Błąd: "+(j.error||"nie udało się uruchomić");btn.disabled=false;}
+  }catch(e){
+    msg.textContent="Nie można połączyć ze стартem serwera.";
+    btn.disabled=false;
+  }
+};
+</script>
+</body>
+</html>
